@@ -154,7 +154,7 @@ section.sec{position:relative;padding-block:clamp(100px,16vh,170px)}
 .decow .intro{color:var(--soft);max-width:34em;margin:0 0 10px}
 
 /* research: vertical scroll drives a sideways strip */
-.work{--acc:var(--cyan);height:330vh;position:relative}
+.work{--acc:var(--cyan);height:400vh;position:relative}
 .work-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .track{display:flex;gap:28px;padding-inline:max(calc((100vw - 1200px)/2),clamp(18px,4vw,60px));will-change:transform}
 .card{flex:0 0 min(560px,78vw);display:grid;gap:14px;padding:14px 14px 26px;border-radius:20px;background:var(--surface);backdrop-filter:blur(10px);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s}
@@ -163,6 +163,15 @@ section.sec{position:relative;padding-block:clamp(100px,16vh,170px)}
 .card .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
 .card .ph.duo{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .card .ph.duo img{object-position:center}
+.card .lab{display:block;width:100%;height:100%;font-size:22px;font-weight:600;text-anchor:middle;fill:#fff}
+.lab .zone{fill:rgba(57,213,255,.06);stroke:var(--cyan);stroke-width:2;stroke-dasharray:8 7}
+.lab .node{fill:#1a1545;stroke:rgba(255,255,255,.28);stroke-width:1.5}
+.lab .node.hot{stroke:var(--cyan)}
+.lab .wire{fill:none;stroke:var(--cyan);stroke-width:2}
+.lab .dot{fill:var(--cyan)}
+.lab .l{text-anchor:start}
+.lab .st{text-anchor:end;fill:var(--cyan);font-size:18px;letter-spacing:.08em}
+.lab .tag{fill:var(--cyan);font-size:18px;letter-spacing:.08em}
 .card h3,.card .meta,.card p{margin-inline:8px}
 .card h3{margin-block:4px 0;font-size:1.45rem;font-weight:750;font-variation-settings:"wdth" 110;line-height:1.2}
 .card .meta{color:var(--cyan);margin-top:-6px}
@@ -348,10 +357,28 @@ footer{margin-top:110px;display:flex;justify-content:space-between;color:var(--m
   <section class="work" id="work" data-dot="3">
     <div class="work-stage" id="workStage">
       <div class="wrap head" style="margin-bottom:34px">
-        <span class="eyebrow mono">03 · Research &amp; team projects</span>
+        <span class="eyebrow mono">03 · Security, research &amp; team projects</span>
         <h2>More work</h2>
       </div>
       <div class="track" id="track">
+        <article class="card">
+          <div class="ph"><svg class="lab" viewBox="0 0 560 350" role="img" aria-label="Diagram: Nmap and Burp Suite on a laptop testing a practice web app inside an isolated Docker lab. Below it: bug bounty report to Meta, status duplicate">
+            <g transform="translate(0 -32)">
+            <rect class="zone" x="300" y="50" width="226" height="250" rx="18"/>
+            <text class="tag" x="413" y="86">DOCKER LAB</text>
+            <path class="wire" d="M214 125 H262 V190 H334 M214 235 H262 V190"/>
+            <circle class="dot" cx="334" cy="190" r="5"/>
+            <rect class="node" x="34" y="92" width="180" height="66" rx="12"/><text x="124" y="132">Nmap</text>
+            <rect class="node" x="34" y="202" width="180" height="66" rx="12"/><text x="124" y="242">Burp Suite</text>
+            <rect class="node hot" x="334" y="140" width="158" height="100" rx="12"/><text x="413" y="184">Practice</text><text x="413" y="212">web app</text>
+            </g>
+            <rect class="node" x="34" y="284" width="492" height="48" rx="12"/>
+            <text class="l" x="54" y="315">Bug bounty report · Meta</text><text class="st" x="506" y="314">DUPLICATE</text>
+          </svg></div>
+          <h3>Network &amp; Web Security Lab</h3>
+          <div class="meta mono">2026 · Personal project</div>
+          <p>A Docker home lab for practising security testing with Nmap and Burp Suite. I also reported a privacy issue in a Meta product to its bug bounty program; it was closed as a duplicate.</p>
+        </article>
         <article class="card">
           <div class="ph duo"><img src="img/old-2.jpg" alt="Webcam frame flagged suspicious as the student looks away"><img src="img/old-3.jpg" alt="Webcam frame flagged suspicious as the student holds up a phone"></div>
           <h3>Multimodal Proctoring System</h3>
@@ -377,7 +404,7 @@ footer{margin-top:110px;display:flex;justify-content:space-between;color:var(--m
           <p>Suggests games to match each player's taste, filtered by genre, platform, and year. The team compared cosine similarity, KNN, and K-means; I built the interface.</p>
         </article>
       </div>
-      <div class="count mono"><span id="countNum">01 / 04</span><span class="rail"><i id="rail"></i></span><span>Keep scrolling</span></div>
+      <div class="count mono"><span id="countNum">01 / 05</span><span class="rail"><i id="rail"></i></span><span>Keep scrolling</span></div>
     </div>
   </section>
 
@@ -537,7 +564,7 @@ footer{margin-top:110px;display:flex;justify-content:space-between;color:var(--m
       var max = track.scrollWidth - innerWidth;
       track.style.transform = 'translateX(' + (-p*max) + 'px)';
       rail.style.transform = 'scaleX(' + p + ')';
-      countNum.textContent = '0' + Math.min(4, 1 + Math.round(p*3)) + ' / 04';
+      countNum.textContent = '0' + Math.min(5, 1 + Math.round(p*4)) + ' / 05';
     }
     var port = document.getElementById('portrait'); port.style.setProperty('--spin', (200 + y*.08) + 'deg');
   }
